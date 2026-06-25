@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - StudyVerse</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, #9B7B54 0%, #A0826D 50%, #D4C4B0 100%);
+            padding: 100px 0 60px;
+            text-align: center;
+            color: white;
+        }
+        .page-hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; }
+        .page-hero p { font-size: 1.15rem; opacity: 0.9; max-width: 560px; margin: 0 auto; }
+
+        .features-page { padding: 80px 0; background: var(--bg); }
+
+        .features-page .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .features-page .feature-card {
+            background: white;
+            border-radius: 18px;
+            padding: 32px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            transition: transform .3s ease, box-shadow .3s ease;
+            border: 1px solid #F0EAE3;
+        }
+        .features-page .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(155,123,84,0.15);
+        }
+        .features-page .feature-icon {
+            width: 64px; height: 64px;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .features-page .feature-icon img { width: 100%; height: 100%; object-fit: cover; }
+        .features-page .feature-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--text); margin: 12px 0 8px; }
+        .features-page .feature-card p { color: #666; line-height: 1.6; font-size: 0.95rem; }
+        .features-page .feature-card .feature-tag {
+            display: inline-block;
+            background: #FAF7F3;
+            color: #9B7B54;
+            border: 1px solid #D4C4B0;
+            border-radius: 999px;
+            padding: 4px 14px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 14px;
+        }
+
+        .features-cta {
+            background: linear-gradient(135deg, #9B7B54, #A0826D);
+            padding: 70px 0;
+            text-align: center;
+            color: white;
+        }
+        .features-cta h2 { font-size: 2rem; font-weight: 800; margin-bottom: 14px; }
+        .features-cta p { opacity: 0.9; margin-bottom: 28px; font-size: 1.05rem; }
+        .features-cta .btn-light {
+            background: white;
+            color: #9B7B54;
+            padding: 14px 36px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all .3s ease;
+        }
+        .features-cta .btn-light:hover { background: #FAF7F3; transform: translateY(-2px); }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="images/Studyverse-logo.png" alt="StudyVerse Logo">
+                </div>
+                <span>StudyVerse</span>
+            </div>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="nav-toggle" aria-label="Open navigation">
+                <span></span><span></span><span></span>
+            </label>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <div class="dropdown">
+                    <input type="checkbox" id="dash-toggle" class="dash-toggle">
+                    <label for="dash-toggle" class="dash-label">Dashboard ▾</label>
+                    <div class="dropdown-content">
+                        <a href="notes.html">Notes</a>
+                        <a href="flashcard.html">Flashcards</a>
+                        <a href="pomodoro.html">Pomodoro</a>
+                        <a href="calender.html">Calendar</a>
+                        <a href="quiz.html">Quiz</a>
+                        <a href="profile.html">Profile</a>
+                    </div>
+                    <label for="dash-toggle" class="dropdown-overlay"></label>
+                </div>
+                <a href="features.html" style="color:#9B7B54;">Features</a>
+                <a href="contact.html">Contact</a>
+                <div class="nav-buttons-mobile">
+                    <a href="#" class="btn btn-secondary">Login</a>
+                    <a href="#" class="btn btn-primary">Get Started</a>
+                </div>
+            </nav>
+
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-secondary">Login</a>
+                <a href="#" class="btn btn-primary">Get Started</a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Everything You Need To Study Better</h1>
+            <p style="color:#666">Designed to help students focus, organize, and achieve their goals — all in one place.</p>
+        </div>
+    </section>
+
+    <!-- FEATURES GRID -->
+    <section class="features-page">
+        <div class="container">
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgifcVyNCC1OBZv2KaZQKMEFJW2nkt_Xma1VJvzCDBRQ&s=10" alt="Notes Icon">
+                    </div>
+                    <h3>Notes</h3>
+                    <p>Create organized notes with categories, tags, and quick search. Never lose an idea again — structure your thoughts the way your brain works.</p>
+                    <a href="notes.html" class="feature-tag">Open Notes →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxmw87JmdMNnS5k2F1B4E5_reCZc0wPwKMksCCndoJ1Q&s=10" alt="Flashcards Icon">
+                    </div>
+                    <h3>Flashcards</h3>
+                    <p>Learn faster using smart flashcard revision sessions. Build decks for any subject and quiz yourself until you know it cold.</p>
+                    <a href="flashcard.html" class="feature-tag">Open Flashcards →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTomTWN7U0I4m0PhwIQCov03AwRKMv_IosZBXO6zDnyVg&s=10" alt="Pomodoro Icon">
+                    </div>
+                    <h3>Pomodoro Timer</h3>
+                    <p>Stay productive with focused study sessions. Work in sprints, take breaks, and maintain peak concentration throughout the day.</p>
+                    <a href="pomodoro.html" class="feature-tag">Open Pomodoro →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://i0.wp.com/pmcenter.bellevue.edu/wp-content/uploads/2020/03/desk-calendar.jpg?fit=800%2C800&ssl=1" alt="Calendar Icon">
+                    </div>
+                    <h3>Calendar</h3>
+                    <p>Manage exams, assignments, and study plans in one view. Set reminders and never miss a deadline again.</p>
+                    <a href="calender.html" class="feature-tag">Open Calendar →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3X9iZj21StuocavCeKYD_BBiC1Sst_qggkjToqOvhNw&s=10" alt="Quiz Icon">
+                    </div>
+                    <h3>Quiz</h3>
+                    <p>Test your knowledge and track your improvement over time. Create custom quizzes or use generated sets to challenge yourself.</p>
+                    <a href="quiz.html" class="feature-tag">Open Quiz →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRarjppPv6-UtbxHd4VvpBS4nNMNTeD9ybLvvqqJhphgA&s=10" alt="Dashboard Icon">
+                    </div>
+                    <h3>Dashboard</h3>
+                    <p>See all your study activity at a glance. Track progress, habits, and goals from a single powerful overview screen.</p>
+                    <a href="dashboard.html" class="feature-tag">Open Dashboard →</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="features-cta">
+        <div class="container">
+            <h2>Ready to Study Smarter?</h2>
+            <p>Join thousands of students already using StudyVerse.</p>
+            <a href="#" class="btn-light">Get Started Free</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>StudyVerse</h3>
+                <p>Modern study management platform for ambitious students.</p>
+            </div>
+            <div>
+                <h4>Product</h4>
+                <ul>
+                    <li>Dashboard</li>
+                    <li>Notes</li>
+                    <li>Calendar</li>
+                    <li>Quiz</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul>
+                    <li>Blog</li>
+                    <li>Guides</li>
+                    <li>Help Center</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li>chhoeuysotheara@gmail.com</li>
+                    <li>+855 12 345 678</li>
+                    <img src="images/Studyverse-logo.png" alt="StudyVerse Logo" style="width:80px;height:80px;margin-top:10px;border-radius:50%;border:10px solid rgba(8,6,6,0.4);">
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">© 2026 StudyVerse. All rights reserved.</div>
+    </footer>
+
+</body>
+</html>

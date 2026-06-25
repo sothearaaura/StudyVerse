@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StudyVerse - Calendar</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* PAGE */
+
+.calendar-page{
+    min-height:100vh;
+    padding:40px;
+    background:#FAF7F3;
+}
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+.page-header h1{
+    font-size:2.5rem;
+}
+
+/* STATS */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.stat-card{
+    background:white;
+    padding:25px;
+    border-radius:24px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.stat-card h3{
+    margin-top:10px;
+    font-size:2rem;
+}
+
+/* LAYOUT */
+
+.calendar-layout{
+    display:grid;
+    grid-template-columns:1fr 340px;
+    gap:25px;
+}
+
+/* CALENDAR */
+
+.calendar-card{
+    background:white;
+    border-radius:28px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.month-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.month-controls{
+    display:flex;
+    gap:10px;
+}
+
+.control{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:#EDE5D9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+
+.weekdays{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    margin-bottom:10px;
+    text-align:center;
+    font-weight:700;
+}
+
+.calendar-grid{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:10px;
+}
+
+.day{
+    min-height:120px;
+    padding:10px;
+    border-radius:18px;
+    background:#FAF7F3;
+    border:1px solid #E8DFD3;
+}
+
+.day-number{
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.today{
+    border:2px solid #9B7B54;
+}
+
+/* EVENTS */
+
+.event{
+    font-size:.75rem;
+    padding:6px 8px;
+    border-radius:8px;
+    margin-top:6px;
+    color:white;
+}
+
+.programming{
+    background:#9B7B54;
+}
+
+.english{
+    background:#22C55E;
+}
+
+.math{
+    background:#F59E0B;
+}
+
+.physics{
+    background:#EF4444;
+}
+
+/* SIDEBAR*/
+
+.sidebar{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.side-card{
+    background:white;
+    border-radius:28px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.side-card h3{
+    margin-bottom:15px;
+}
+
+/* MINI CALENDAR */
+
+.mini-calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:6px;
+    margin-top:15px;
+}
+
+.mini-day{
+    height:32px;
+    border-radius:8px;
+    background:#f1f5f9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:.8rem;
+}
+
+.active-day{
+    background:#9B7B54;
+    color:white;
+}
+
+/* LISTS */
+
+.list-item{
+    padding:14px 0;
+    border-bottom:1px solid #E8DFD3;
+}
+
+.list-item:last-child{
+    border-bottom:none;
+}
+
+.exam-badge{
+    display:inline-block;
+    margin-top:8px;
+    padding:6px 10px;
+    border-radius:999px;
+    background:#fee2e2;
+    color:#b91c1c;
+    font-size:.75rem;
+}
+
+.assignment-badge{
+    display:inline-block;
+    margin-top:8px;
+    padding:6px 10px;
+    border-radius:999px;
+    background:#dbeafe;
+    color:#1d4ed8;
+    font-size:.75rem;
+}
+
+/* LEGEND */
+
+.legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:.85rem;
+}
+
+.legend-color{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+    .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .calendar-layout{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:768px){
+
+    .calendar-page{
+        padding:20px;
+    }
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .calendar-grid{
+        gap:6px;
+    }
+
+    .day{
+        min-height:90px;
+        padding:8px;
+    }
+
+    .event{
+        font-size:.65rem;
+    }
+
+    .page-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="calendar-page">
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <div>
+            <h1>Calendar</h1>
+        </div>
+
+        <a href="#" class="btn btn-primary">
+            + Add Event
+        </a>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Events</p>
+            <h3>28</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Upcoming Exams</p>
+            <h3>4</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Assignments</p>
+            <h3>9</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Study Sessions</p>
+            <h3>15</h3>
+        </div>
+
+    </div>
+
+    <!-- CALENDAR -->
+
+    <div class="calendar-layout">
+
+        <!-- MAIN CALENDAR -->
+
+        <div class="calendar-card">
+
+            <div class="month-header">
+
+                <h2>June 2026</h2>
+
+                <div class="month-controls">
+                    <div class="control">◀</div>
+                    <div class="control">▶</div>
+                </div>
+
+            </div>
+
+            <div class="weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div class="calendar-grid">
+
+                <div class="day"><div class="day-number">1</div></div>
+                <div class="day"><div class="day-number">2</div></div>
+
+                <div class="day">
+                    <div class="day-number">3</div>
+                    <div class="event programming">
+                        Programming
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-number">4</div>
+                    <div class="event english">
+                        English
+                    </div>
+                </div>
+
+                <div class="day"><div class="day-number">5</div></div>
+
+                <div class="day">
+                    <div class="day-number">6</div>
+                    <div class="event math">
+                        Mathematics
+                    </div>
+                </div>
+
+                <div class="day"><div class="day-number">7</div></div>
+
+                <div class="day"><div class="day-number">8</div></div>
+
+                <div class="day">
+                    <div class="day-number">9</div>
+                    <div class="event physics">
+                        Physics
+                    </div>
+                </div>
+
+                <div class="day"><div class="day-number">10</div></div>
+                <div class="day"><div class="day-number">11</div></div>
+
+                <div class="day">
+                    <div class="day-number">12</div>
+                    <div class="event programming">
+                        Java Quiz
+                    </div>
+                </div>
+
+                <div class="day"><div class="day-number">13</div></div>
+                <div class="day"><div class="day-number">14</div></div>
+
+                <div class="day"><div class="day-number">15</div></div>
+                <div class="day"><div class="day-number">16</div></div>
+
+                <div class="day today">
+                    <div class="day-number">17</div>
+                    <div class="event english">
+                        Reading
+                    </div>
+                </div>
+
+                <div class="day"><div class="day-number">18</div></div>
+
+                <div class="day">
+                    <div class="day-number">19</div>
+                    <div class="event math">
+                        Assignment
+                    </div>
+                </div>
+
+                <div class="day"><div class="day-number">20</div></div>
+                <div class="day"><div class="day-number">21</div></div>
+
+                <div class="day">
+                    <div class="day-number">22</div>
+                    <div class="event programming">
+                        Project
+                    </div>
+                </div>
+
+                <div class="day"><div class="day-number">23</div></div>
+
+                <div class="day">
+                    <div class="day-number">24</div>
+                    <div class="event physics">
+                        Lab Work
+                    </div>
+                </div>
+
+                <div class="day"><div class="day-number">25</div></div>
+
+                <div class="day">
+                    <div class="day-number">26</div>
+                    <div class="event math">
+                        Exam Prep
+                    </div>
+                </div>
+
+                <div class="day"><div class="day-number">27</div></div>
+
+                <div class="day">
+                    <div class="day-number">28</div>
+                    <div class="event programming">
+                        Final Exam
+                    </div>
+                </div>
+
+                <div class="day"><div class="day-number">29</div></div>
+                <div class="day"><div class="day-number">30</div></div>
+
+            </div>
+
+            <div class="legend">
+
+                <div class="legend-item">
+                    <div class="legend-color programming"></div>
+                    Programming
+                </div>
+
+                <div class="legend-item">
+                    <div class="legend-color english"></div>
+                    English
+                </div>
+
+                <div class="legend-item">
+                    <div class="legend-color math"></div>
+                    Mathematics
+                </div>
+
+                <div class="legend-item">
+                    <div class="legend-color physics"></div>
+                    Physics
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SIDEBAR -->
+
+        <div class="sidebar">
+
+            <div class="side-card">
+
+                <h3>Mini Calendar</h3>
+
+                <div class="mini-calendar">
+
+                    <div class="mini-day">1</div>
+                    <div class="mini-day">2</div>
+                    <div class="mini-day">3</div>
+                    <div class="mini-day">4</div>
+                    <div class="mini-day">5</div>
+                    <div class="mini-day">6</div>
+                    <div class="mini-day">7</div>
+
+                    <div class="mini-day">8</div>
+                    <div class="mini-day">9</div>
+                    <div class="mini-day">10</div>
+                    <div class="mini-day">11</div>
+                    <div class="mini-day">12</div>
+                    <div class="mini-day">13</div>
+                    <div class="mini-day">14</div>
+
+                    <div class="mini-day">15</div>
+                    <div class="mini-day">16</div>
+                    <div class="mini-day active-day">17</div>
+                    <div class="mini-day">18</div>
+                    <div class="mini-day">19</div>
+                    <div class="mini-day">20</div>
+                    <div class="mini-day">21</div>
+
+                </div>
+
+            </div>
+
+            <div class="side-card">
+
+                <h3>Upcoming Exams</h3>
+
+                <div class="list-item">
+                    Programming Final
+                    <br>
+                    <span class="exam-badge">
+                        June 28
+                    </span>
+                </div>
+
+                <div class="list-item">
+                    Mathematics Exam
+                    <br>
+                    <span class="exam-badge">
+                        July 02
+                    </span>
+                </div>
+
+                <div class="list-item">
+                    Physics Midterm
+                    <br>
+                    <span class="exam-badge">
+                        July 05
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="side-card">
+
+                <h3>Assignments</h3>
+
+                <div class="list-item">
+                    Java Project
+                    <br>
+                    <span class="assignment-badge">
+                        Due Jun 22
+                    </span>
+                </div>
+
+                <div class="list-item">
+                    English Essay
+                    <br>
+                    <span class="assignment-badge">
+                        Due Jun 25
+                    </span>
+                </div>
+
+                <div class="list-item">
+                    Database Report
+                    <br>
+                    <span class="assignment-badge">
+                        Due Jun 30
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

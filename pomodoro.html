@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StudyVerse - Pomodoro Timer</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==========================
+   PAGE
+========================== */
+
+.pomodoro-page{
+    min-height:100vh;
+    padding:40px;
+    background:#FAF7F3;
+}
+
+/* HEADER */
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+.page-header h1{
+    font-size:2.5rem;
+}
+
+/* STATS */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:35px;
+}
+
+.stat-card{
+    background:white;
+    padding:25px;
+    border-radius:24px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.stat-card h3{
+    font-size:2rem;
+    margin-top:10px;
+}
+
+/* MAIN */
+
+.main-grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:25px;
+}
+
+/* TIMER */
+
+.timer-card{
+    background:rgba(255,255,255,.75);
+    backdrop-filter:blur(20px);
+    border-radius:30px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.06);
+}
+
+.timer-ring{
+    width:320px;
+    height:320px;
+    margin:30px auto;
+    border-radius:50%;
+
+    background:
+    conic-gradient(
+        #9B7B54 0deg,
+        #A0826D 260deg,
+        #E8DFD3 260deg
+    );
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.timer-inner{
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:white;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.timer-inner span{
+    color:#64748B;
+}
+
+.timer-value{
+    font-size:4rem;
+    font-weight:800;
+    color:#4A3728;
+}
+
+.timer-controls{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:25px;
+}
+
+.timer-btn{
+    padding:14px 30px;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.timer-btn:hover{
+    transform:translateY(-3px);
+}
+
+.start{
+    background:#22C55E;
+    color:white;
+}
+
+.pause{
+    background:#F59E0B;
+    color:white;
+}
+
+.reset{
+    background:#EF4444;
+    color:white;
+}
+
+/* ANALYTICS */
+
+.analytics-card{
+    background:white;
+    border-radius:28px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.analytics-bars{
+    margin-top:25px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    height:220px;
+}
+
+.bar{
+    width:40px;
+    border-radius:12px 12px 0 0;
+    background:linear-gradient(
+        180deg,
+        #A0826D,
+        #9B7B54
+    );
+}
+
+.b1{height:90px;}
+.b2{height:150px;}
+.b3{height:200px;}
+.b4{height:130px;}
+.b5{height:220px;}
+.b6{height:170px;}
+.b7{height:110px;}
+
+/* HISTORY */
+
+.history-card{
+    background:white;
+    border-radius:28px;
+    padding:30px;
+    margin-top:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.session{
+    display:flex;
+    justify-content:space-between;
+    padding:16px 0;
+    border-bottom:1px solid #E8DFD3;
+}
+
+.session:last-child{
+    border-bottom:none;
+}
+
+.badge-success{
+    background:#DCFCE7;
+    color:#166534;
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:.8rem;
+}
+
+/* PRODUCTIVITY */
+
+.productivity{
+    margin-top:35px;
+}
+
+.productivity-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.productivity-card{
+    background:white;
+    padding:25px;
+    border-radius:24px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    transition:.3s;
+}
+
+.productivity-card:hover{
+    transform:translateY(-6px);
+}
+
+.productivity-icon{
+    font-size:2rem;
+    margin-bottom:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+    .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .main-grid{
+        grid-template-columns:1fr;
+    }
+
+    .productivity-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px){
+
+    .pomodoro-page{
+        padding:20px;
+    }
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .productivity-grid{
+        grid-template-columns:1fr;
+    }
+
+    .timer-ring{
+        width:260px;
+        height:260px;
+    }
+
+    .timer-inner{
+        width:200px;
+        height:200px;
+    }
+
+    .timer-value{
+        font-size:3rem;
+    }
+
+    .timer-controls{
+        flex-direction:column;
+    }
+
+    .page-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="pomodoro-page">
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <div>
+            <h1>Pomodoro Focus</h1>
+        </div>
+
+        <a href="#" class="btn btn-primary">
+            Focus Mode
+        </a>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Today's Sessions</p>
+            <h3>8</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Focus Time</p>
+            <h3>3.3h</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Pomodoros</p>
+            <h3>57</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Productivity</p>
+            <h3>92%</h3>
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-grid">
+
+        <!-- TIMER -->
+
+        <div>
+
+            <div class="timer-card">
+
+                <h2>Focus Session</h2>
+
+                <div class="timer-ring">
+
+                    <div class="timer-inner">
+
+                        <span>Time Remaining</span>
+
+                        <div class="timer-value">
+                            25:00
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="timer-controls">
+
+                    <button class="timer-btn start">
+                        ▶ Start
+                    </button>
+
+                    <button class="timer-btn pause">
+                        ⏸ Pause
+                    </button>
+
+                    <button class="timer-btn reset">
+                        ↻ Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- HISTORY -->
+
+            <div class="history-card">
+
+                <h3>Recent Sessions</h3>
+
+                <div class="session">
+                    <span>Programming Study</span>
+                    <span class="badge-success">25 min</span>
+                </div>
+
+                <div class="session">
+                    <span>English Reading</span>
+                    <span class="badge-success">25 min</span>
+                </div>
+
+                <div class="session">
+                    <span>Mathematics Practice</span>
+                    <span class="badge-success">50 min</span>
+                </div>
+
+                <div class="session">
+                    <span>Database Revision</span>
+                    <span class="badge-success">25 min</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ANALYTICS -->
+
+        <div class="analytics-card">
+
+            <h3>Weekly Focus Analytics</h3>
+
+            <p>Study time per day</p>
+
+            <div class="analytics-bars">
+
+                <div class="bar b1"></div>
+                <div class="bar b2"></div>
+                <div class="bar b3"></div>
+                <div class="bar b4"></div>
+                <div class="bar b5"></div>
+                <div class="bar b6"></div>
+                <div class="bar b7"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PRODUCTIVITY -->
+
+    <div class="productivity">
+
+        <h2 style="margin-bottom:20px;">
+            Productivity Insights
+        </h2>
+
+        <div class="productivity-grid">
+
+            <div class="productivity-card">
+                <div class="productivity-icon">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6dZ9GPXQSKU4BWMo2a_mnIF-d8nm9IF2ZhSkIMhl4nw&s=10"
+                        alt="Notes Icon" style="width:40px;height:40px">
+                </div>
+                <h3>8 Day Streak</h3>
+                <p>Consistent focus sessions</p>
+            </div>
+
+            <div class="productivity-card">
+                <div class="productivity-icon">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT66HSH4gUS2Tk-mJsDqgwn_VmlLW0GGJUOZc8N9sp9Jw&s=10"
+                        alt="Goal Icon" style="width:40px;height:40px">
+                </div>
+                <h3>Top Goal</h3>
+                <p>Complete Java Project</p>
+            </div>
+
+            <div class="productivity-card">
+                <div class="productivity-icon">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJtRA9o8HRDlnJIVReNfPMmFk5-59l7_D-PIg7PXoX0w&s=10"
+                        alt="Most Studied Icon" style="width:40px;height:40px">
+                </div>
+                <h3>Most Studied</h3>
+                <p>Programming</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

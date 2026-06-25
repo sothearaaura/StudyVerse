@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StudyVerse - Profile</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* PAGE */
+
+.profile-page{
+    min-height:100vh;
+    background:#f8fafc;
+    padding:40px;
+}
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.page-header h1{
+    font-size:2.5rem;
+}
+
+/* PROFILE HERO*/
+
+.profile-hero{
+    background:linear-gradient(
+        135deg,
+        #9B7B54,
+        #A0826D
+    );
+    border-radius:32px;
+    padding:40px;
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:30px;
+    margin-bottom:30px;
+}
+
+.avatar{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:rgba(255,255,255,.25);
+    border:4px solid rgba(255,255,255,.4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:3rem;
+}
+
+.profile-info h2{
+    color:white;
+    margin-bottom:10px;
+}
+
+.profile-info p{
+    opacity:.9;
+    color:white;
+}
+
+/*STATS*/
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.stat-card{
+    background:white;
+    padding:25px;
+    border-radius:24px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.stat-card h3{
+    font-size:2rem;
+    margin-top:10px;
+}
+
+/*  MAIN GRID */
+
+.profile-grid{
+    display:grid;
+    grid-template-columns:1fr 350px;
+    gap:25px;
+}
+
+/*  CARDS */
+
+.card{
+    background:white;
+    border-radius:28px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.card h3{
+    margin-bottom:20px;
+}
+
+/* GOAL */
+
+.goal-box{
+    background:#EDE5D9;
+    padding:20px;
+    border-radius:18px;
+    border-left:5px solid #9B7B54;
+}
+
+/* SUBJECT */
+
+.subject-card{
+    background:linear-gradient(
+        135deg,
+        #82e1c0,
+        #97d0ac
+    );
+    color:white;
+    padding:20px;
+    border-radius:20px;
+    margin-top:20px;
+}
+
+/* ACHIEVEMENTS */
+
+.achievement-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.achievement{
+    text-align:center;
+    background:#f8fafc;
+    padding:20px;
+    border-radius:18px;
+    transition:.3s;
+}
+
+.achievement:hover{
+    transform:translateY(-5px);
+}
+
+.achievement-icon{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+/* TIMELINE */
+
+.timeline{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.timeline-item{
+    display:flex;
+    gap:15px;
+}
+
+.timeline-dot{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:#9B7B54;
+    margin-top:8px;
+}
+
+.timeline-content{
+    flex:1;
+    padding-bottom:18px;
+    border-bottom:1px solid #E8DFD3;
+}
+
+/* SIDEBAR */
+
+.side-card{
+    background:white;
+    border-radius:28px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    margin-bottom:20px;
+}
+
+/* PROGRESS */
+
+.progress-track{
+    width:100%;
+    height:12px;
+    background:#E8DFD3;
+    border-radius:999px;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+.progress-fill{
+    width:82%;
+    height:100%;
+    background:linear-gradient(
+        135deg,
+        #4F46E5,
+        #6366F1
+    );
+}
+
+/* STREAK */
+
+.streak-number{
+    font-size:4rem;
+    font-weight:800;
+    color:#9B7B54;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+    .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .profile-grid{
+        grid-template-columns:1fr;
+    }
+
+    .achievement-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px){
+
+    .profile-page{
+        padding:20px;
+    }
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .achievement-grid{
+        grid-template-columns:1fr;
+    }
+
+    .profile-hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .page-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="profile-page">
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <div>
+            <h1>Profile</h1>
+            <p>Track your academic journey and achievements.</p>
+        </div>
+
+        <a href="#" class="btn btn-primary">
+            Edit Profile
+        </a>
+
+    </div>
+
+    <!-- PROFILE HERO -->
+
+    <div class="profile-hero">
+
+        <div class="avatar">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSO-scNOuwf13yXSkPBHQK3YV5cBhrdUbnikwGBccfOnQ&s=10" alt="Profile Avatar" style="width:100%;height:100%;border-radius:50%;">
+        </div>
+
+        <div class="profile-info">
+
+            <h2>Chhoeuy Sotheara</h2>
+
+            <p>chhoeuysotheara@email.com</p>
+
+            <p>IT Engineering Student</p>
+
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Study Streak</p>
+            <h3>14 Days 🔥</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Study Hours</p>
+            <h3>127h</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Tasks</p>
+            <h3>328</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Quizzes Passed</p>
+            <h3>84</h3>
+        </div>
+
+    </div>
+
+    <!-- MAIN GRID -->
+
+    <div class="profile-grid">
+
+        <!-- LEFT -->
+
+        <div>
+
+            <div class="card">
+
+                <h3>Study Goal</h3>
+
+                <div class="goal-box">
+                    Become a highly skilled software engineer and
+                    consistently study at least 3 hours every day.
+                </div>
+
+                <div class="subject-card">
+
+                    <h3>Favorite Subject</h3>
+
+                    <p>Java Programming</p>
+
+                </div>
+
+            </div>
+
+            <!-- ACHIEVEMENTS -->
+
+            <div class="card" style="margin-top:25px;">
+
+                <h3>Achievements</h3>
+
+                <div class="achievement-grid">
+
+                    <div class="achievement">
+                        <div class="achievement-icon">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6dZ9GPXQSKU4BWMo2a_mnIF-d8nm9IF2ZhSkIMhl4nw&s=10" alt="Streak Icon" style="width:40px;height:40px">
+                        </div>
+                        <strong>7 Day Streak</strong>
+                    </div>
+
+                    <div class="achievement">
+                        <div class="achievement-icon">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJtRA9o8HRDlnJIVReNfPMmFk5-59l7_D-PIg7PXoX0w&s=10"
+                        alt="Most Studied Icon" style="width:40px;height:40px">
+                        </div>
+                        <strong>Study Master</strong>
+                    </div>
+
+                    <div class="achievement">
+                        <div class="achievement-icon">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuYi4aOZf10ZeQ9TXncrj9lFp89GZ1_hgvnPahi-g3jQ&s=10"
+                        alt="Goal Icon" style="width:40px;height:40px">
+                        </div>
+                        <strong>Focus Pro</strong>
+                    </div>
+
+                    <div class="achievement">
+                        <div class="achievement-icon">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT66HSH4gUS2Tk-mJsDqgwn_VmlLW0GGJUOZc8N9sp9Jw&s=10"
+                        alt="Goal Icon" style="width:40px;height:40px">
+                        </div>
+                        <strong>Goal Crusher</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ACTIVITY -->
+
+            <div class="card" style="margin-top:25px;">
+
+                <h3>Recent Activity</h3>
+
+                <div class="timeline">
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-content">
+                            Completed Java OOP Quiz
+                        </div>
+
+                    </div>
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-content">
+                            Finished 4 Pomodoro Sessions
+                        </div>
+
+                    </div>
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-content">
+                            Added 12 Flashcards
+                        </div>
+
+                    </div>
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-content">
+                            Completed Habit Tracker Goals
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div>
+
+            <div class="side-card">
+
+                <h3>Study Progress</h3>
+
+                <p>Semester Goal Completion</p>
+
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <p style="margin-top:10px;">
+                    82% Completed
+                </p>
+
+            </div>
+
+            <div class="side-card">
+
+                <h3>Current Streak</h3>
+
+                <div class="streak-number">
+                    14
+                </div>
+
+                <p>Days in a row</p>
+
+            </div>
+
+            <div class="side-card">
+
+                <h3>Learning Summary</h3>
+
+                <ul style="line-height:2;">
+                    <li>Programming: 54h</li>
+                    <li>English: 28h</li>
+                    <li>Mathematics: 24h</li>
+                    <li>Physics: 21h</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
